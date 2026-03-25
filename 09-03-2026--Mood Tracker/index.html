@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Tracker</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+transition:0.5s;
+}
+
+/* card */
+.container{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:20px;
+box-shadow:0 8px 32px rgba(0,0,0,0.2);
+text-align:center;
+width:360px;
+color:white;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.mood{
+font-size:70px;
+margin:20px 0;
+transition:0.3s;
+}
+
+.text{
+margin-bottom:20px;
+}
+
+.buttons button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:rgba(255,255,255,0.3);
+color:white;
+transition:0.3s;
+}
+
+.buttons button:hover{
+transform:translateY(-3px);
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+color:#333;
+padding:12px 18px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+display:none;
+animation:slide 0.5s ease;
+}
+
+@keyframes slide{
+from{opacity:0; transform:translateX(50px);}
+to{opacity:1; transform:translateX(0);}
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="popup" id="popup"></div>
+
+<div class="container">
+
+<h1>Mood Tracker</h1>
+
+<div class="mood" id="emoji">😊</div>
+<div class="text" id="text">Select your mood</div>
+
+<div class="buttons">
+<button onclick="setMood('happy')">Happy</button>
+<button onclick="setMood('sad')">Sad</button>
+<button onclick="setMood('angry')">Angry</button>
+<button onclick="setMood('sleepy')">Sleepy</button>
+</div>
+
+</div>
+
+<script>
+
+function showPopup(message){
+let popup=document.getElementById("popup");
+popup.innerText=message;
+popup.style.display="block";
+
+setTimeout(()=>{
+popup.style.display="none";
+},2000);
+}
+
+function setMood(mood){
+
+let emoji=document.getElementById("emoji");
+let text=document.getElementById("text");
+
+if(mood==="happy"){
+emoji.innerHTML="😊";
+text.innerHTML="You're feeling Happy!";
+document.body.style.background="linear-gradient(135deg,#00f260,#0575e6)";
+showPopup("Stay Positive! You're Happy 😊");
+}
+
+else if(mood==="sad"){
+emoji.innerHTML="😢";
+text.innerHTML="You're feeling Sad";
+document.body.style.background="linear-gradient(135deg,#4facfe,#00f2fe)";
+showPopup("It's okay to feel sad 💙");
+}
+
+else if(mood==="angry"){
+emoji.innerHTML="😡";
+text.innerHTML="You're feeling Angry!";
+document.body.style.background="linear-gradient(135deg,#ff416c,#ff4b2b)";
+showPopup("Take a deep breath 😡");
+}
+
+else if(mood==="sleepy"){
+emoji.innerHTML="😴";
+text.innerHTML="You're feeling Sleepy";
+document.body.style.background="linear-gradient(135deg,#141E30,#243B55)";
+showPopup("Time to rest 😴");
+}
+
+}
+
+</script>
+
+</body>
+</html>

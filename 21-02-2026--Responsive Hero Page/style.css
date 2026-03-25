@@ -1,0 +1,88 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+}
+
+/* Flexbox container for the hero section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;  /* center horizontally */
+    min-height: 100vh; /* take full height of the viewing area */
+}
+
+/* Flex styling for content */
+.hero-content {
+    flex: 1; /* take up half space */
+    padding-right: 40px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.cta-btn {
+    padding: 15px 30px;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #c0392b; /* darken on hover */
+}
+
+/* Flex styling for image */
+.hero-image {
+    flex: 1; /* take up the other half space */
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%; /* make image responsive */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Mobile responsive view using Media Query */
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column; /* Stack top to bottom */
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+}

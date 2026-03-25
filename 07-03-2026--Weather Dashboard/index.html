@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Current Weather (London)</h1>
+        
+        <button id="fetch-weather-btn">Get Weather</button>
+        
+        <!-- Loading State -->
+        <p id="loading" class="hidden">Fetching weather data...</p>
+        
+        <!-- Data State -->
+        <div id="weather-data" class="hidden card">
+            <h2><span id="temp">--</span>°C</h2>
+            <p>Wind Speed: <span id="wind">--</span> km/h</p>
+        </div>
+
+        <!-- Error State -->
+        <p id="error" class="hidden error-text">Failed to fetch weather data. Please try again.</p>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing UI</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .filter-buttons { margin-bottom: 20px; text-align: center; }
+        .filter-buttons button { background: #fff; border: 1px solid #ddd; padding: 8px 16px; margin: 0 5px; cursor: pointer; border-radius: 20px; transition: 0.2s; }
+        .filter-buttons button.active { background: #3498db; color: white; border-color: #3498db; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+        .product-card { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .product-icon { font-size: 3rem; margin-bottom: 10px; }
+        .product-name { font-weight: bold; margin-bottom: 5px; color: #333; }
+        .product-price { color: #2ecc71; font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Sample Product Data
+        const products = [
+            { id: 1, name: "Laptop Pro", price: "$999", category: "Electronics", icon: "💻" },
+            { id: 2, name: "Wireless Mouse", price: "$29", category: "Electronics", icon: "🖱️" },
+            { id: 3, name: "Coffee Mug", price: "$15", category: "Home", icon: "☕" },
+            { id: 4, name: "Desk Lamp", price: "$45", category: "Home", icon: "💡" },
+            { id: 5, name: "Running Shoes", price: "$120", category: "Fashion", icon: "👟" },
+            { id: 6, name: "Smart Watch", price: "$199", category: "Electronics", icon: "⌚" },
+        ];
+
+        function App() {
+            // State for chosen category
+            const [filter, setFilter] = React.useState("All");
+
+            // Filter the products based on the state
+            const displayedProducts = filter === "All" 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            return (
+                <div>
+                    <div className="header">
+                        <h1>Product Store</h1>
+                    </div>
+
+                    {/* Filter Controls */}
+                    <div className="filter-buttons">
+                        {["All", "Electronics", "Home", "Fashion"].map(cat => (
+                            <button 
+                                key={cat}
+                                className={filter === cat ? "active" : ""} 
+                                onClick={() => setFilter(cat)}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Product Grid */}
+                    <div className="product-grid">
+                        {displayedProducts.map(product => (
+                            <div className="product-card" key={product.id}>
+                                <div className="product-icon">{product.icon}</div>
+                                <div className="product-name">{product.name}</div>
+                                <div className="product-price">{product.price}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

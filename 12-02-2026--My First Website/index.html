@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Profile</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #fdfdfd;
+        }
+
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            padding-top: 20px;
+        }
+
+        .profile-img { 
+            width: 180px; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            display: block; 
+            margin: 0 auto 20px; 
+            border: 4px solid #eaeaea;
+        }
+
+        h1 { margin-bottom: 5px; color: #2c3e50; font-size: 2.5rem; }
+        h2 { color: #7f8c8d; font-weight: normal; margin-top: 0; font-size: 1.2rem; }
+        
+        .content-card { 
+            background: #ffffff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #eee;
+        }
+
+        .content-card h3 { 
+            color: #2980b9; 
+            margin-top: 0; 
+            border-bottom: 2px solid #2980b9; 
+            padding-bottom: 5px; 
+            display: inline-block; 
+        }
+        
+        ul { padding-left: 20px; }
+        ul li { margin-bottom: 10px; }
+        
+        a { color: #2980b9; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .profile-img { width: 140px; height: 140px; }
+            h1 { font-size: 2rem; }
+            .content-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="header">
+        <img class="profile-img" src="RESUME PIC.jpeg" alt="Chirag Kulal Photo">
+        <h1>Chirag Kulal</h1>
+        <h2>Computer Science Student</h2>
+    </div>
+
+    <!-- About Me -->
+    <div class="content-card">
+        <h3>About Me</h3>
+        <p>
+            Hello! My name is Chirag Kulal. I am a Computer Science student. 
+            I am interested in Web Development, AI, and learning new technologies.
+        </p>
+    </div>
+
+    <!-- Skills -->
+    <div class="content-card">
+        <h3>My Skills</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React JS</li>
+            <li>Python</li>
+        </ul>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="content-card">
+        <h3>My Hobbies</h3>
+        <ul>
+            <li>Coding</li>
+            <li>Listening to Music</li>
+            <li>Playing Games</li>
+            <li>Learning New Technology</li>
+        </ul>
+    </div>
+
+    <!-- Contact -->
+   <div class="content-card">
+    <h3>Contact Me</h3>
+    <p>
+        Gmail:
+        <a href="mailto:chiragkulal44@gmail.com" target="_blank">
+            chiragkulal44@gmail.com
+        </a>
+        <br><br>
+
+        LinkedIn:
+        <a href="https://www.linkedin.com/in/chirag-kulal-b4b1a82a1" target="_blank">
+            Visit My LinkedIn
+        </a>
+    </p>
+</div>
+
+</body>
+</html>

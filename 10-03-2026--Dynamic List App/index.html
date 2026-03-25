@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivation Task List</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#5f2c82,#49a09d);
+color:white;
+}
+
+.container{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:25px;
+width:400px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:5px;
+}
+
+.datetime{
+text-align:center;
+font-size:14px;
+margin-bottom:10px;
+opacity:0.9;
+}
+
+.motivation{
+text-align:center;
+font-size:14px;
+margin-bottom:15px;
+color:#ffeaa7;
+}
+
+/* input */
+.input-box{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+.add-btn{
+padding:10px 15px;
+border:none;
+background:#00cec9;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.add-btn:hover{
+background:#00b894;
+}
+
+/* list */
+ul{
+list-style:none;
+max-height:250px;
+overflow-y:auto;
+}
+
+li{
+background:rgba(255,255,255,0.15);
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.task-text{
+font-size:14px;
+}
+
+.task-time{
+font-size:11px;
+opacity:0.8;
+}
+
+.delete{
+background:#ff7675;
+border:none;
+color:white;
+padding:5px 8px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.delete:hover{
+background:#d63031;
+}
+
+.empty{
+text-align:center;
+margin-top:10px;
+opacity:0.8;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>My Task List</h1>
+
+<div class="datetime" id="datetime"></div>
+
+<div class="motivation" id="motivation">
+Stay productive and complete your goals 🚀
+</div>
+
+<div class="input-box">
+<input type="text" id="taskInput" placeholder="Enter your task...">
+<button class="add-btn" onclick="addTask()">Add</button>
+</div>
+
+<ul id="taskList"></ul>
+
+<div class="empty" id="emptyMsg">No tasks added</div>
+
+</div>
+
+<script>
+
+/* date time */
+function updateTime(){
+let now = new Date();
+document.getElementById("datetime").innerHTML =
+now.toLocaleDateString() + " | " + now.toLocaleTimeString();
+}
+setInterval(updateTime,1000);
+
+/* motivation quotes */
+const quotes = [
+"Small steps every day lead to big success 💪",
+"Stay focused and never give up 🔥",
+"Your future depends on today 🚀",
+"Push yourself, no one else will do it",
+"Dream it. Plan it. Do it."
+];
+
+document.getElementById("motivation").innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+/* add task */
+function addTask(){
+let input=document.getElementById("taskInput");
+let task=input.value.trim();
+
+if(task==="") return;
+
+let time=new Date().toLocaleTimeString();
+
+let li=document.createElement("li");
+
+li.innerHTML=`
+<div>
+<div class="task-text">${task}</div>
+<div class="task-time">${time}</div>
+</div>
+<button class="delete" onclick="deleteTask(this)">✖</button>
+`;
+
+document.getElementById("taskList").appendChild(li);
+
+input.value="";
+updateEmpty();
+}
+
+/* delete */
+function deleteTask(btn){
+btn.parentElement.remove();
+updateEmpty();
+}
+
+/* empty msg */
+function updateEmpty(){
+let list=document.getElementById("taskList");
+let msg=document.getElementById("emptyMsg");
+
+msg.style.display = list.children.length ? "none" : "block";
+}
+
+</script>
+
+</body>
+</html>

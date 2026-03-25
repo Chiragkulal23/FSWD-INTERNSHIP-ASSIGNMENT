@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Signup</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.container{
+width:380px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.input-group{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,0.15);
+color:white;
+outline:none;
+}
+
+input::placeholder{
+color:#ccc;
+}
+
+.strength{
+height:6px;
+background:#ffffff30;
+border-radius:5px;
+margin-top:8px;
+}
+
+.bar{
+height:100%;
+width:0%;
+border-radius:5px;
+transition:0.3s;
+}
+
+.rules{
+font-size:12px;
+margin-top:8px;
+line-height:18px;
+}
+
+.valid{
+color:#55efc4;
+}
+
+.invalid{
+color:#ff7675;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+margin-top:15px;
+background:#00cec9;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00b894;
+}
+
+.toggle{
+font-size:12px;
+margin-top:5px;
+cursor:pointer;
+color:#81ecec;
+}
+
+.message{
+font-size:12px;
+margin-top:5px;
+}
+
+.success{
+color:#55efc4;
+}
+
+.error{
+color:#ff7675;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Create Account</h1>
+
+<div class="input-group">
+<input type="text" placeholder="Full Name">
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email">
+<div id="emailMsg" class="message"></div>
+</div>
+
+<div class="input-group">
+<input type="password" id="password" placeholder="Password" onkeyup="checkPassword()">
+
+<div class="strength">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="rules">
+<div id="length" class="invalid">• At least 6 characters</div>
+<div id="upper" class="invalid">• One uppercase letter</div>
+<div id="number" class="invalid">• One number</div>
+<div id="special" class="invalid">• One special character</div>
+</div>
+
+</div>
+
+<div class="input-group">
+<input type="password" id="confirm" placeholder="Confirm Password" onkeyup="checkMatch()">
+<div id="matchMsg" class="message"></div>
+</div>
+
+<div class="toggle" onclick="togglePass()">👁 Show / Hide Password</div>
+
+<button onclick="validate()">Signup</button>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+let pass=document.getElementById("password").value;
+
+let length=document.getElementById("length");
+let upper=document.getElementById("upper");
+let number=document.getElementById("number");
+let special=document.getElementById("special");
+let bar=document.getElementById("bar");
+
+let strength=0;
+
+if(pass.length>=6){
+length.classList.replace("invalid","valid");
+strength++;
+}else length.classList.replace("valid","invalid");
+
+if(/[A-Z]/.test(pass)){
+upper.classList.replace("invalid","valid");
+strength++;
+}else upper.classList.replace("valid","invalid");
+
+if(/[0-9]/.test(pass)){
+number.classList.replace("invalid","valid");
+strength++;
+}else number.classList.replace("valid","invalid");
+
+if(/[@#$%]/.test(pass)){
+special.classList.replace("invalid","valid");
+strength++;
+}else special.classList.replace("valid","invalid");
+
+let width = strength * 25;
+bar.style.width = width + "%";
+
+if(strength==1) bar.style.background="#ff7675";
+else if(strength==2) bar.style.background="#fdcb6e";
+else if(strength==3) bar.style.background="#74b9ff";
+else if(strength==4) bar.style.background="#00b894";
+
+}
+
+function checkMatch(){
+let pass=document.getElementById("password").value;
+let confirm=document.getElementById("confirm").value;
+let msg=document.getElementById("matchMsg");
+
+if(confirm==="") return;
+
+if(pass===confirm){
+msg.innerHTML="<span class='success'>Passwords match</span>";
+}else{
+msg.innerHTML="<span class='error'>Passwords do not match</span>";
+}
+}
+
+function togglePass(){
+let p=document.getElementById("password");
+let c=document.getElementById("confirm");
+
+p.type = p.type==="password" ? "text" : "password";
+c.type = c.type==="password" ? "text" : "password";
+}
+
+function validate(){
+
+let email=document.getElementById("email").value;
+let msg=document.getElementById("emailMsg");
+
+let pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!pattern.test(email)){
+msg.innerHTML="<span class='error'>Invalid email</span>";
+return;
+}
+
+msg.innerHTML="<span class='success'>Valid email</span>";
+alert("Signup Successful 🎉");
+
+}
+
+</script>
+
+</body>
+</html>
